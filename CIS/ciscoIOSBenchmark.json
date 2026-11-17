@@ -160,7 +160,7 @@
                     "$and": [
                         {
                             "detectedSoftwareVersion": {
-                                "$regex": "(((11\\.\\.d+)))",
+                                "$regex": "(((11\\.\\d+)))",
                                 "$options": "mi"
                             }
                         }
@@ -253,7 +253,8 @@
                 },
                 "enable": true,
                 "commandSetResult": {
-                    "type": "all"
+                    "type": "cliCommands",
+                    "command": "show run all"
                 },
                 "commandSetName": "show run all"
             },

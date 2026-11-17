@@ -2,7 +2,6 @@
     {
         "name": "Sample Cisco NXOS - Globals Configuration",
         "description": "NTP, DOMAIN-NAME, DNS, BANNER",
-        "lastAuditErrorMsg": "",
         "permissionLevel": "auditManageLevel1",
         "runLevel": "auditRunLevel1",
         "rules": [

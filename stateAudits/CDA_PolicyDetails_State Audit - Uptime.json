@@ -27,7 +27,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.month(s)"
+                            "\\d+.months?"
                         ]
                     },
                     {
@@ -37,7 +37,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.week(s)"
+                            "\\d+.weeks?"
                         ]
                     },
                     {
@@ -47,7 +47,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.day(s)"
+                            "\\d+.days?"
                         ]
                     },
                     {
@@ -57,7 +57,7 @@
                         "input": "textarea",
                         "operator": "must_not_contain_regex",
                         "value": [
-                            "\\d+.year(s)"
+                            "\\d+.years?"
                         ]
                     }
                 ],
@@ -89,7 +89,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.month(s)"
+                            "\\d+.months?"
                         ]
                     },
                     {
@@ -99,7 +99,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.week(s)"
+                            "\\d+.weeks?"
                         ]
                     },
                     {
@@ -109,7 +109,7 @@
                         "input": "textarea",
                         "operator": "must_contain_regex",
                         "value": [
-                            "\\d+.days(s)"
+                            "\\d+.days?"
                         ]
                     },
                     {
@@ -119,7 +119,7 @@
                         "input": "textarea",
                         "operator": "must_not_contain_regex",
                         "value": [
-                            "\\d+.year(s)"
+                            "\\d+.years?"
                         ]
                     }
                 ],

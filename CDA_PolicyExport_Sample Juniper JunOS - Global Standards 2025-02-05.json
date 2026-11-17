@@ -2,14 +2,13 @@
     {
         "name": "Sample Juniper JunOS - Global Standards",
         "description": "Banner, DNS, Snmp, Syslog",
-        "lastAuditErrorMsg": "",
         "permissionLevel": "auditManageLevel1",
         "runLevel": "auditRunLevel1",
         "rules": [
             {
                 "name": "Syslog",
                 "description": "Check to make sure correct syslog servers exist",
-                "os": "any",
+                "os": "junos",
                 "scope": "",
                 "scopeSeparateResults": false,
                 "severity": "INFO",
@@ -51,7 +50,7 @@
             {
                 "name": "SNMP",
                 "description": "",
-                "os": "any",
+                "os": "junos",
                 "scope": "",
                 "scopeSeparateResults": false,
                 "severity": "INFO",
@@ -94,7 +93,7 @@
             {
                 "name": "DNS Nameserver",
                 "description": "",
-                "os": "any",
+                "os": "junos",
                 "scope": "",
                 "scopeSeparateResults": false,
                 "severity": "INFO",
@@ -126,7 +125,7 @@
             {
                 "name": "Banner",
                 "description": "",
-                "os": "any",
+                "os": "junos",
                 "scope": "",
                 "scopeSeparateResults": false,
                 "severity": "INFO",
