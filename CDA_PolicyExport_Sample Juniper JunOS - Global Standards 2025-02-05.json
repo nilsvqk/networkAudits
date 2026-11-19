@@ -6,6 +6,7 @@
         "runLevel": "auditRunLevel1",
         "rules": [
             {
+                "enable": true,
                 "name": "Syslog",
                 "description": "Check to make sure correct syslog servers exist",
                 "os": "junos",
@@ -48,6 +49,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "SNMP",
                 "description": "",
                 "os": "junos",
@@ -91,6 +93,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "DNS Nameserver",
                 "description": "",
                 "os": "junos",
@@ -123,6 +126,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "Banner",
                 "description": "",
                 "os": "junos",

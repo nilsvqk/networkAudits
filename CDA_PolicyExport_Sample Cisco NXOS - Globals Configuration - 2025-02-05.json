@@ -6,6 +6,7 @@
         "runLevel": "auditRunLevel1",
         "rules": [
             {
+                "enable": true,
                 "name": "NTP Server",
                 "description": "",
                 "os": "nxos",
@@ -38,6 +39,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "Domain Name",
                 "description": "",
                 "os": "nxos",
@@ -69,6 +71,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "DNS",
                 "description": "",
                 "os": "nxos",
@@ -100,6 +103,7 @@
                 "commandSetName": "All"
             },
             {
+                "enable": true,
                 "name": "Banner",
                 "description": "",
                 "os": "nxos",
