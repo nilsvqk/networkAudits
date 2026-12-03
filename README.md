@@ -115,19 +115,26 @@ address are replaced.
 
 ## Use it in Gluware Control
 
-1. Open Config Drift and Audit, then Audit Policy Explorer, then **Import policies**, and pick the file.
+1. Open Config Drift and Audit, then Audit Policy Explorer, then **Import policies** (the boxed icon), and pick
+   the file. Gluware reports the records read, successful and in error, and the policies created.
 
-   *Screenshots to come: the Import policies button, the import result.*
+   ![The Audit Policy Explorer; the boxed icon imports policies](images/importPolicies.png)
+
+   The new policy is in the list, not audited yet. Gluware stores a "/" in the policy name as "-":
+   "Sample Cisco IOS/IOSXE - Line VTY" becomes "Sample Cisco IOS-IOSXE - Line VTY".
+
+   ![The imported policy in the list, filtered on its name](images/importResult.png)
 
 2. Open Device Explorer, select the devices, click **Audit Configuration** and pick the policy. Leave **Capture
-   New Snapshot** unticked to audit the stored configurations. In the policy list, type a short part of the name:
-   a search that contains "/" matches nothing.
+   New Snapshot** unticked to audit the stored configurations. Search the policy list with the name as stored
+   ("-" for "/"), or with a short part of it.
 
-   *Screenshot to come: the Audit Configuration dialog.*
+   ![The Audit Configuration dialog: Capture New Snapshot unticked, the policy picked, Start Audit](images/auditConfiguration.png)
 
-3. Read the results in the Audit Policy Explorer: **View Results**, and **Download** for CSV or JSON.
+3. Read the results: **View Results**, in the Audit Completed dialog or in the Audit Policy Explorer. **Download**
+   gives one zip with the V1 CSV, the V2 CSV and the JSON.
 
-   *Screenshot to come: the results view.*
+   ![The results of Line VTY on two switches: 2 failed devices, 6 Informational violations, and Download](images/auditResults.png)
 
 ## Use it in Gluware Lab (the IDE)
 
@@ -154,7 +161,8 @@ imported and ran without the fields.
   break.
 - Literal operators compare whole trimmed lines.
 - A rule with a `scope` reads each matching block with the lines under its header: Line VTY found
-  `transport input` inside every `line vty` block of both switches.
+  `transport input` inside every `line vty` block of both switches. It reports one result per block; a rule with
+  no scope reports under the block name `<ALL Standard>`.
 - A false IF condition skips the device: the result shows "Excluded by IF condition", not a failure, and the device
   stays out of the compliance figure.
 - A rule runs only with `"enable": true`. A policy with no enabled rule is refused at Start Audit: "does not have
@@ -202,14 +210,15 @@ imported and ran without the fields.
 ## Verified
 
 Each file was imported into a Gluware 6.1.94 lab and, where the lab has the platform (two Catalyst 9300 switches on
-IOS XE 17.12.1), run. Platforms with no lab device are import-checked only.
+IOS XE 17.12.1), run. The Arista policy also ran on one Arista 7050 with EOS 4.27.0F on 3 Dec. Platforms with no
+lab device are import-checked only.
 
 | File | What it holds | Gluware | Date | Result |
 |---|---|---|---|---|
 | `CDA_PolicyExport_Approved OS Check-_20250205_085901_EST.json` | Approved OS Check, 8 rules | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 6 skipped by IF, 2 in violation; switch 2: 6 skipped by IF, 2 in violation |
 | `CDA_PolicyExport_Cisco Firepower 4100_9300 FXOS Hardening Guide v1.0.0-_20250205_090050_EST.json` | Cisco Firepower 4100/9300 FXOS Hardening Guide v1.0.0, 19 rules | 6.1.94 | Nov 2026 | import checked only: no FXOS device in the lab |
 | `CDA_PolicyExport_Cisco UCS Baseline Config-_20250205_090058_EST.json` | Cisco UCS Baseline Config, 13 rules | 6.1.94 | Nov 2026 | import checked only: no UCS device in the lab |
-| `CDA_PolicyExport_Sample Arista EOS - Global Configuration-_20250205_090119_EST.json` | Sample Arista EOS - Global Configuration, 3 rules | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 3 skipped, other platform; switch 2: 3 skipped, other platform |
+| `CDA_PolicyExport_Sample Arista EOS - Global Configuration-_20250205_090119_EST.json` | Sample Arista EOS - Global Configuration, 3 rules | 6.1.94 | Nov and Dec 2026 | ran, 0 device errors; switch 1: 3 skipped, other platform; switch 2: 3 skipped, other platform; the Arista switch: 3 in violation (Syslog, BANNER, NTP: the log hosts, the banner and the NTP server are sample values) |
 | `CDA_PolicyExport_Sample CheckPoint Gaia - Globals Configuration-_20250205_090127_EST.json` | Sample CheckPoint Gaia - Globals Configuration, 3 rules | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 3 skipped, other platform; switch 2: 3 skipped, other platform |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Access-List-_20250205_095122_EST.json` | Sample Cisco IOS/IOSXE - Access-List, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 in violation |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Combined Service Configuration-_20250205_095129_EST.json` | Sample Cisco IOS/IOSXE - Combined Service Configuration, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 in violation |
@@ -218,7 +227,7 @@ IOS XE 17.12.1), run. Platforms with no lab device are import-checked only.
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Export of SNMP Location-_20250205_095149_EST.json` | Sample Cisco IOS/IOSXE - Export of SNMP Location, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 compliant |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Globals Configuration-_20250205_095154_EST.json` | Sample Cisco IOS/IOSXE - Globals Configuration, 4 rules | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 4 in violation; switch 2: 4 in violation |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - HTTP Service Check-_20250205_095200_EST.json` | Sample Cisco IOS/IOSXE - HTTP Service Check, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 compliant; switch 2: 1 compliant |
-| `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Line VTY-_20250205_095207_EST.json` | Sample Cisco IOS/IOSXE - Line VTY, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 in violation |
+| `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Line VTY-_20250205_095207_EST.json` | Sample Cisco IOS/IOSXE - Line VTY, 1 rule | 6.1.94 | Nov and Dec 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 in violation; again on 3 Dec in another organisation: the same 6 violations |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Sub-interface Conditional Check-_20250205_095832_EST.json` | Sample Cisco IOS/IOSXE - Sub-interface Conditional Check, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 compliant; switch 2: 1 compliant |
 | `CDA_PolicyExport_Sample Cisco IOS_IOSXE - Username Audit-_20250205_100058_EST.json` | Sample Cisco IOS/IOSXE - Username Audit, 1 rule | 6.1.94 | Nov 2026 | ran, 0 device errors; switch 1: 1 in violation; switch 2: 1 in violation |
 | `CDA_PolicyExport_Sample Cisco NXOS - Globals Configuration - 2025-02-05.json` | Sample Cisco NXOS - Globals Configuration, 4 rules | 6.1.94 | Nov 2026 | import checked only: no NX-OS device in the lab |
